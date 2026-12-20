@@ -12,12 +12,12 @@ async function request(path, signal) {
   return response.json()
 }
 
-// Перша сторінка каталогу: 24 серіали з найвищим рейтингом
+// Перша сторінка каталогу: 80 серіалів з найвищим рейтингом
 export async function getTopShows(signal) {
   const shows = await request('/shows?page=0', signal)
   return shows
     .sort((a, b) => (b.rating.average ?? 0) - (a.rating.average ?? 0))
-    .slice(0, 24)
+    .slice(0, 80)
 }
 
 // Пошук повертає масив { score, show }, а списку потрібні лише серіали

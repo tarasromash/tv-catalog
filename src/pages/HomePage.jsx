@@ -15,7 +15,7 @@ export default function HomePage({ favorites, onToggleFavorite }) {
   return (
     <>
       <title>Каталог серіалів</title>
-      <h1>{query ? `Результати: ${query}` : 'Серіали з найвищим рейтингом'}</h1>
+      <h1>{query ? `Результати: ${query}` : 'Що подивитися сьогодні?'}</h1>
       <SearchForm
         key={`form-${query}`}
         initialQuery={query}

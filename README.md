@@ -41,7 +41,11 @@ flowchart TD
   HomePage --> ShowResults
   ShowResults --> Loading
   ShowResults --> ErrorMessage
-  ShowResults --> ShowList
+  ShowResults -->|"без запиту"| Showcase
+  ShowResults -->|"результати пошуку"| ShowList
+  Showcase --> HeroBanner
+  Showcase --> ShowList
+  HeroBanner --> FavoriteButton
   FavoritesPage --> ShowList
   ShowList --> ShowCard["ShowCard × N"]
   ShowCard --> FavoriteButton
@@ -65,7 +69,8 @@ flowchart TD
 - React Router: чотири маршрути, серед них маршрут із параметром і 404;
   `vercel.json` спрямовує всі адреси на `index.html`;
 - запити зібрано в `src/api/tvmaze.js`. Головна сторінка бере першу сторінку
-  списку API (до 240 серіалів) і показує 24 з найвищим рейтингом;
+  списку API (до 240 серіалів) і бере 80 з найвищим рейтингом: перший —
+  у банері, решта — у стрічках за жанрами;
 - `ShowResults` і `ShowDetails` показують завантаження, помилку з кнопкою
   повтору й порожній результат;
 - `AbortController` в очищенні ефекту скасовує запит, коли змінюється

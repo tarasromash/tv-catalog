@@ -44,9 +44,16 @@ export default function ShowDetails({ id, favorites, onToggleFavorite }) {
 
   return (
     <article className="show-details">
+      {show.image && (
+        <img className="backdrop" src={show.image.medium} alt="" />
+      )}
       <title>{`${show.name} — Каталог серіалів`}</title>
       {show.image ? (
-        <img src={show.image.original} alt={`Постер «${show.name}»`} />
+        <img
+          className="details-poster"
+          src={show.image.original}
+          alt={`Постер «${show.name}»`}
+        />
       ) : (
         <div className="no-image">Немає постера</div>
       )}

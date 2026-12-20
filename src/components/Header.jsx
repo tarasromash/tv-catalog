@@ -4,7 +4,7 @@ export default function Header({ favoritesCount }) {
   return (
     <header className="header">
       <Link className="logo" to="/">
-        Каталог серіалів
+        <span aria-hidden="true">▶</span> Каталог серіалів
       </Link>
       <nav aria-label="Головне меню">
         <NavLink to="/" end>

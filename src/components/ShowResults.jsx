@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { getTopShows, searchShows } from '../api/tvmaze.js'
 import ErrorMessage from './ErrorMessage.jsx'
 import Loading from './Loading.jsx'
+import Showcase from './Showcase.jsx'
 import ShowList from './ShowList.jsx'
 
 export default function ShowResults({ query, favorites, onToggleFavorite }) {
@@ -39,6 +40,15 @@ export default function ShowResults({ query, favorites, onToggleFavorite }) {
       <p className="message" role="status">
         За запитом «{query}» нічого не знайдено.
       </p>
+    )
+  }
+  if (!query) {
+    return (
+      <Showcase
+        shows={shows}
+        favorites={favorites}
+        onToggleFavorite={onToggleFavorite}
+      />
     )
   }
   return (
