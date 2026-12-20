@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import FavoriteButton from './FavoriteButton.jsx'
 
 export default function ShowCard({ show, isFavorite, onToggleFavorite }) {
@@ -9,7 +10,9 @@ export default function ShowCard({ show, isFavorite, onToggleFavorite }) {
         <div className="no-image">Немає постера</div>
       )}
       <div className="show-card-body">
-        <h2>{show.name}</h2>
+        <h2>
+          <Link to={`/shows/${show.id}`}>{show.name}</Link>
+        </h2>
         <p>{show.genres.join(', ') || 'Жанр не вказано'}</p>
         <div className="show-card-footer">
           <span>★ {show.rating.average ?? '—'}</span>
